@@ -78,3 +78,11 @@ The notebook (`black_friday.ipynb`) is organized as:
 - Try feature engineering (e.g. average purchase per user, per product) to boost signal beyond the raw categorical features.
 - Run a proper hyperparameter search (grid/random/Bayesian) on LightGBM and XGBoost rather than manual tuning.
 - Investigate occupation 18's reversed gender-spending pattern in more depth.
+
+  ## Tools
+Python, Pandas, scikit-learn, XGBoost, LightGBM, TensorFlow/Keras, Matplotlib/Seaborn
+
+## Running this project
+1. Clone the repo
+2. `pip install -r requirements.txt`
+3. Open `black_friday.ipynb` in Jupyter
