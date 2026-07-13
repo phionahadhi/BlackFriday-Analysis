@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Black Friday Purchase Prediction
 
 ## Problem Statement
@@ -38,19 +37,29 @@ Train and test sets were merged for consistent cleaning/encoding, then split bac
 
 ## Modeling
 
-Six regression approaches were compared, all trained on the same scaled train/test split:
+| Model | R² Score | RMSE ($) |
+|---|---|---|
+| Baseline (predict mean) | 0.0% | 5,020.23 |
+| Linear Regression | 12.9% | 4,683.93 |
+| Decision Tree | 55.8% | 3,337.43 |
+| Random Forest (100 trees) | 62.9% | 3,056.58 |
+| Neural Network (Dense 256→128→64→1, dropout) | 60.3% | 3,164.37 |
+| LightGBM (1000 trees, lr=0.01) | 66.0% | 2,928.99 |
+| XGBoost (500 trees, lr=0.1) | 66.9% | 2,887.62 |
+| **XGBoost (tuned: 1000 trees, max_depth=10, subsample/colsample=0.8, regularization)** | **67.1%** | **2,877.57** |
 
-| Model | R² Score |
-|---|---|
-| Linear Regression | 12.9% |
-| Decision Tree | 55.8% |
-| Random Forest (100 trees) | 62.9% |
-| Neural Network (Dense 256→128→64→1, dropout) | see notebook output |
-| LightGBM (1000 trees, lr=0.01) | 66.0% |
-| XGBoost (500 trees, lr=0.1) | 66.9% |
-| **XGBoost (tuned: 1000 trees, max_depth=10, subsample/colsample=0.8, regularization)** | **67.1% — best** |
-
-**Takeaway:** Purchase amount has a non-linear relationship with the available features (Linear Regression performs poorly), and gradient-boosted trees clearly outperform simpler models. Hyperparameter tuning (deeper trees, slower learning rate, added regularization) gave XGBoost a small additional edge over its default configuration and over LightGBM.
+**Takeaway:** Predicting the mean alone gives an average error of about $5,020 
+per purchase — that's our baseline to beat. Linear Regression barely improves 
+on this ($4,684), confirming that purchase amount doesn't have a simple linear 
+relationship with the available features. Tree-based models make a much bigger 
+jump: even a single Decision Tree cuts the error to $3,337, and Random Forest 
+brings it down further to $3,057. The Neural Network performs reasonably 
+(R² 60.3%, RMSE $3,164) but doesn't beat the tree-based ensembles — likely 
+because the dataset is small and mostly categorical, conditions where 
+gradient-boosted trees tend to have the edge. The tuned XGBoost model performs 
+best overall, with an average error of $2,878 — a **43% reduction in error 
+compared to the naive baseline**, and a modest but real improvement over its 
+untuned version (from $2,888 to $2,878) and over LightGBM ($2,929).
 
 ## Notebook Structure
 
@@ -69,6 +78,3 @@ The notebook (`black_friday.ipynb`) is organized as:
 - Try feature engineering (e.g. average purchase per user, per product) to boost signal beyond the raw categorical features.
 - Run a proper hyperparameter search (grid/random/Bayesian) on LightGBM and XGBoost rather than manual tuning.
 - Investigate occupation 18's reversed gender-spending pattern in more depth.
-=======
-# BlackFriday-Analysis
->>>>>>> 97fb67c1f3a6f8ba0540b7ea097f2427b0360c82
