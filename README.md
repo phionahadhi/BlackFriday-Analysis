@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Black Friday Purchase Prediction
 
 ## Problem Statement
@@ -68,3 +69,6 @@ The notebook (`black_friday.ipynb`) is organized as:
 - Try feature engineering (e.g. average purchase per user, per product) to boost signal beyond the raw categorical features.
 - Run a proper hyperparameter search (grid/random/Bayesian) on LightGBM and XGBoost rather than manual tuning.
 - Investigate occupation 18's reversed gender-spending pattern in more depth.
+=======
+# BlackFriday-Analysis
+>>>>>>> 97fb67c1f3a6f8ba0540b7ea097f2427b0360c82
